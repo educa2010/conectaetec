@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Conecta ETEC </title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0ea5e9;
+            --primary-light: #e0f2fe;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --shadow-blue: 0 10px 15px -3px rgba(14, 165, 233, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: var(--bg); color: var(--text); padding-bottom: 60px; background-image: radial-gradient(#cbd5e1 0.5px, transparent 0.5px); background-size: 20px 20px; }
+
+        header { 
+            background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px);
+            padding: 15px 25px; border-bottom: 3px solid var(--primary);
+            display: flex; align-items: center; justify-content: space-between;
+            position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow-blue);
+        }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .brand img { height: 45px; width: auto; border-radius: 8px; }
+        .brand-text h1 { font-size: 1.1rem; color: var(--primary); font-weight: 800; letter-spacing: -1px; }
+        .brand-text p { font-size: 0.65rem; color: var(--text-light); font-weight: 700; text-transform: uppercase; }
+
+        .hero-section { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        .hero-banner { 
+            width: 100%; height: 320px; border-radius: 30px; 
+            border: 6px solid white; outline: 2px solid var(--primary);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); overflow: hidden; position: relative;
+            background-image: url('https://www.acomarcanet.com.br/materias/fotos/9633_522.jpg'); /* LINHA DA IMAGEM */
+            background-size: cover; background-position: center;
+        }
+        .hero-overlay { 
+            position: absolute; inset: 0; 
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.9), transparent); 
+            display: flex; flex-direction: column; justify-content: flex-end; padding: 40px; color: white; 
+        }
+
+        .content { max-width: 1100px; margin: 0 auto; padding: 10px 20px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; }
+        .card { 
+            background: var(--card); border-radius: 24px; padding: 25px; 
+            border: 1px solid var(--border); border-left: 6px solid var(--primary);
+            box-shadow: var(--shadow-blue); transition: all 0.3s ease;
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(14, 165, 233, 0.2); }
+        .full-width { grid-column: span 2; }
+
+        .label { font-size: 0.7rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .label::after { content: ''; height: 2px; flex-grow: 1; background: var(--primary-light); }
+        .value { font-size: 2.2rem; font-weight: 800; letter-spacing: -1.5px; }
+
+        /* BOTÕES DE ACESSO RÁPIDO */
+        .quick-links { display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap; }
+        .btn-link { 
+            flex: 1; min-width: 140px; padding: 12px; border-radius: 12px; 
+            background: var(--primary-light); color: var(--primary); 
+            text-decoration: none; text-align: center; font-weight: 800; 
+            font-size: 0.8rem; border: 1px solid transparent; transition: 0.2s;
+        }
+        .btn-link:hover { background: var(--primary); color: white; transform: scale(1.05); }
+
+        .poll-box { border: 1px solid var(--border); padding: 20px; border-radius: 20px; margin-bottom: 15px; background: #fcfdfe; }
+        .poll-btn { 
+            width: 100%; padding: 14px; border-radius: 12px; border: 1px solid var(--border);
+            background: white; text-align: left; font-weight: 700; cursor: pointer; margin-top: 10px; transition: 0.2s;
+        }
+        .poll-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+        .bar-bg { height: 10px; background: #e2e8f0; border-radius: 10px; margin-top: 8px; overflow: hidden; }
+        .bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), #38bdf8); transition: width 1s ease; }
+
+        .post { background: var(--bg); padding: 15px; border-radius: 15px; margin-bottom: 15px; border: 1px dashed var(--primary); }
+        .ouv-input { width: 100%; padding: 15px; border-radius: 15px; border: 2px solid var(--border); background: #fff; resize: none; margin-bottom: 10px; outline: none; }
+
+        footer { text-align: center; padding: 60px 0; opacity: 0.5; }
+        .btn-hidden-admin { background: none; border: none; color: #cbd5e1; cursor: pointer; font-size: 1.2rem; transition: 0.3s; }
+        .btn-hidden-admin:hover { color: var(--primary); transform: rotate(45deg); }
+
+        #admin-modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.8); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; backdrop-filter: blur(8px); }
+        .admin-content { background: white; padding: 35px; border-radius: 30px; width: 100%; max-width: 550px; max-height: 90vh; overflow-y: auto; }
+        input, textarea { width: 100%; padding: 14px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 12px; background: var(--bg); outline: none; }
+        .btn-save { background: var(--primary); color: white; border: none; padding: 16px; border-radius: 12px; width: 100%; font-weight: 800; cursor: pointer; }
+
+        @media (max-width: 768px) { .content { grid-template-columns: 1fr; } .full-width { grid-column: span 1; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <img src="https://media.licdn.com/dms/image/v2/D4D0BAQGzgQIeNdUX3w/company-logo_200_200/company-logo_200_200/0/1691612249739/etec_sylvio_de_mattos_carvalho_logo?e=2147483647&v=beta&t=5cvPN1k-d0r_VQOX6YsK25QhdZRTf2j3oHJibjUDcrk">
+            <div class="brand-text">
+                <h1>CONECTA ETEC</h1>
+                <p>Feito por alunos, para alunos</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero-section">
+        <div class="hero-banner">
+            <div class="hero-overlay">
+                <span style="background: var(--primary); padding: 5px 12px; border-radius: 50px; font-size: 0.6rem; font-weight: 900; width: fit-content; margin-bottom: 10px;">CAMPUS OFICIAL</span>
+                <h2>Sylvio de Mattos Carvalho</h2>
+                <p>Gestão Chapa Conecta • 2026-2028</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="card full-width">
+            <span class="label">🍴 Refeitório de Hoje</span>
+            <div class="value" id="view-prato">Carregando...</div>
+            
+            <span class="label" style="margin-top: 25px;">🔗 Acessos Oficiais</span>
+            <div class="quick-links">
+                <a href="https://nsa.cps.sp.gov.br/" target="_blank" class="btn-link">Acessar NSA</a>
+                <a href="https://www.cps.sp.gov.br/" target="_blank" class="btn-link">Site do CPS</a>
+                <a href="https://outlook.office.com/" target="_blank" class="btn-link">E-mail Institucional</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <span class="label">💰 Caixa da Chapa</span>
+            <div class="value" id="view-caixa" style="color: var(--primary);">R$ 0,00</div>
+        </div>
+
+        <div class="card">
+            <span class="label">📢 Mural de Avisos</span>
+            <div id="mural-list"></div>
+        </div>
+
+        <div class="card full-width">
+            <span class="label">🗳️ Decisões Coletivas</span>
+            <div id="poll-list"></div>
+        </div>
+
+        <div class="card full-width" style="border-left-color: #10b981;">
+            <span class="label" style="color: #10b981;">💬 Ouvidoria Anônima</span>
+            <textarea id="ouv-msg" class="ouv-input" placeholder="O que você mudaria na escola hoje?"></textarea>
+            <button class="btn-save" style="background: #10b981;" onclick="App.sendOuv()">Enviar para a Chapa</button>
+        </div>
+    </div>
+
+    <footer>
+        <button class="btn-hidden-admin" onclick="openAdmin()">⚙️</button>
+    </footer>
+
+    <div id="admin-modal">
+        <div class="admin-content">
+            <div id="admin-login">
+                <h3 style="margin-bottom: 20px;">Painel da Chapa</h3>
+                <input type="password" id="adm-pass" placeholder="Senha Administrativa">
+                <button class="btn-save" onclick="App.login()">Entrar no Sistema</button>
+                <button onclick="closeAdmin()" style="margin-top:15px; background:none; border:none; color:var(--text-light); width:100%; cursor:pointer;">Fechar</button>
+            </div>
+            
+            <div id="admin-panel" style="display: none;">
+                <h3 style="margin-bottom: 20px; border-bottom: 2px solid var(--primary); padding-bottom: 10px;">Gestão de Conteúdo</h3>
+                <input type="text" id="in-prato" placeholder="Refeição de hoje">
+                <input type="number" id="in-caixa" placeholder="Saldo em conta">
+                
+                <div style="background: var(--primary-light); padding: 15px; border-radius: 15px; margin: 15px 0;">
+                    <label class="label">Nova Enquete</label>
+                    <input type="text" id="in-q" placeholder="Pergunta">
+                    <input type="text" id="in-o1" placeholder="Opção 1">
+                    <input type="text" id="in-o2" placeholder="Opção 2">
+                    <button class="btn-save" onclick="App.addPoll()">Criar Votação</button>
+                </div>
+                <div id="admin-poll-manage"></div>
+                <label class="label">Novo Aviso</label>
+                <input type="text" id="in-t" placeholder="Título">
+                <textarea id="in-b" placeholder="Mensagem..."></textarea>
+                <button class="btn-save" onclick="App.saveDash()">Salvar Alterações</button>
+                <div id="inbox-render" style="margin-top:20px; max-height: 150px; overflow-y: auto;"></div>
+                <button onclick="location.reload()" style="margin-top:30px; color:#ef4444; border:none; background:none; width:100%; cursor:pointer; font-weight:800;">Sair da Sessão</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const DB = {
+            data: JSON.parse(localStorage.getItem('conecta_v4')) || {
+                prato: "Arroz, Feijão e Salada", caixa: 0,
+                posts: [], polls: [], msgs: []
+            },
+            save() { localStorage.setItem('conecta_v4', JSON.stringify(this.data)); UI.render(); }
+        };
+
+        const UI = {
+            render() {
+                document.getElementById('view-prato').innerText = DB.data.prato;
+                document.getElementById('view-caixa').innerText = `R$ ${DB.data.caixa.toLocaleString('pt-BR', {minimumFractionDigits:2})}`;
+                document.getElementById('mural-list').innerHTML = DB.data.posts.map((p, i) => `<div class="post"><h4>${p.t}</h4><p>${p.b}</p><button style="border:none; color:red; background:none; cursor:pointer;" onclick="App.delPost(${i})">[EXCLUIR]</button></div>`).reverse().join('') || 'Nenhum comunicado.';
+                document.getElementById('poll-list').innerHTML = DB.data.polls.map((poll, idx) => {
+                    const voted = localStorage.getItem('voted_' + poll.q);
+                    const total = poll.v1 + poll.v2;
+                    const p1 = total ? Math.round((poll.v1/total)*100) : 0;
+                    const p2 = total ? Math.round((poll.v2/total)*100) : 0;
+                    let h = `<div class="poll-box"><p><b>${poll.q}</b></p>`;
+                    if(voted) { h += `<small>${poll.o1}: ${p1}%</small><div class="bar-bg"><div class="bar-fill" style="width:${p1}%"></div></div><small>${poll.o2}: ${p2}%</small><div class="bar-bg"><div class="bar-fill" style="width:${p2}%"></div></div>`; }
+                    else { h += `<button class="poll-btn" onclick="App.vote(${idx}, 1)">${poll.o1}</button><button class="poll-btn" onclick="App.vote(${idx}, 2)">${poll.o2}</button>`; }
+                    return h + `</div>`;
+                }).join('') || 'Sem votações.';
+                document.getElementById('inbox-render').innerHTML = DB.data.msgs.map(m => `<div style="font-size:0.7rem; border-bottom:1px solid #eee;"><b>[${m.d}]</b> ${m.t}</div>`).reverse().join('') || 'Vazio.';
+                document.getElementById('admin-poll-manage').innerHTML = DB.data.polls.map((p, i) => `<div style="display:flex; justify-content:space-between; font-size:0.7rem;"><span>${p.q}</span><button onclick="App.delPoll(${i})">Remover</button></div>`).join('');
+            }
+        };
+
+        const App = {
+            login() { if(document.getElementById('adm-pass').value === 'etec') { document.getElementById('admin-login').style.display = 'none'; document.getElementById('admin-panel').style.display = 'block'; } },
+            saveDash() {
+                DB.data.prato = document.getElementById('in-prato').value;
+                DB.data.caixa = parseFloat(document.getElementById('in-caixa').value) || 0;
+                if(document.getElementById('in-t').value) DB.data.posts.push({t: document.getElementById('in-t').value, b: document.getElementById('in-b').value, d: new Date().toLocaleDateString('pt-BR')});
+                DB.save(); alert("Sincronizado!");
+            },
+            addPoll() { if(document.getElementById('in-q').value) { DB.data.polls.push({ q: document.getElementById('in-q').value, o1: document.getElementById('in-o1').value, v1: 0, o2: document.getElementById('in-o2').value, v2: 0 }); DB.save(); } },
+            delPoll(i) { DB.data.polls.splice(i, 1); DB.save(); },
+            delPost(i) { DB.data.posts.splice(i, 1); DB.save(); },
+            vote(pIdx, opt) { if(opt === 1) DB.data.polls[pIdx].v1++; else DB.data.polls[pIdx].v2++; localStorage.setItem('voted_' + DB.data.polls[pIdx].q, 'true'); DB.save(); },
+            sendOuv() { if(document.getElementById('ouv-msg').value) { DB.data.msgs.push({ t: document.getElementById('ouv-msg').value, d: new Date().toLocaleTimeString('pt-BR').slice(0,5) }); document.getElementById('ouv-msg').value = ''; DB.save(); alert("Enviado!"); } }
+        };
+
+        function openAdmin() { document.getElementById('admin-modal').style.display = 'flex'; }
+        function closeAdmin() { document.getElementById('admin-modal').style.display = 'none'; }
+        UI.render();
+    </script>
+</body>
+</html>
